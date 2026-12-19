@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#050a24" />
-  <title>سروشت - تقويم دورة العمل والتفويل</title>
+  <title>تقويم البطاقة البنزين</title>
   <style>
     :root {
       --bg-deep: #04081e;
@@ -885,7 +885,7 @@
       line-height: 1.05;
     }
     .wp2-num { font-size: 30px; font-weight: 900; color: #ffffff; }
-    .wp2-unit { font-size: 9.5px; font-weight: 800; color: #e2f7ff; margin-top: 2px; }
+    .wp2-unit { white-space: pre-line; text-align: center; font-size: 9.5px; font-weight: 800; color: #e2f7ff; margin-top: 2px; }
     .wp2-pill {
       width: 100%;
       padding: 4px 8px;
@@ -1094,7 +1094,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <div id="appTitle" class="brand-title">سروشت</div>
+          <div id="appTitle" class="brand-title">تقويم البطاقة البنزين</div>
           <div id="appSub" class="brand-sub">تقويم دورة العمل والتفويل</div>
         </div>
       </div>
@@ -1272,7 +1272,7 @@
       </div>
       <div id="wpLabel" class="wp-label">معاينة الأداة المصغرة (2×2) - تفعيل وتجديد البطاقة</div>
       <div class="widget-preview-2x2" id="widgetPreviewBox">
-        <div class="wp2-title">سروشت</div>
+        <div class="wp2-title">تقويم البطاقة البنزين</div>
         <div class="wp2-ring">
           <div id="wp2Num" class="wp2-num">٢</div>
           <div id="wp2Unit" class="wp2-unit">يوم للتجديد</div>
@@ -1550,7 +1550,7 @@
           btn.classList.toggle("active", btn.dataset.lang === state.lang);
         });
 
-        document.getElementById("appTitle").textContent = "سروشت";
+        document.getElementById("appTitle").textContent = "تقويم البطاقة البنزين";
         document.getElementById("appSub").textContent = t.appSub;
 
         // Hero Section
@@ -1736,11 +1736,12 @@
         activationDate.setDate(activationDate.getDate() - todayInfo.cycleIndex);
         const actDateStr = `${fmtPlainNum(activationDate.getDate())} ${t.months[activationDate.getMonth()]}`;
         const daysLeftNum = fmtPlainNum(todayInfo.daysLeft);
-        const daysLeftUnit = state.lang === "en"
-          ? (todayInfo.daysLeft === 1 ? "day to renew" : "days to renew")
+        const miniUnitText = (n, sep) => state.lang === "en"
+          ? `${n === 1 ? "day valid" : "days valid"}${sep}for the card`
           : state.lang === "ku"
-          ? "ڕۆژ بۆ نوێکردنەوە"
-          : (todayInfo.daysLeft === 1 ? "يوم للتجديد" : todayInfo.daysLeft === 2 ? "يومان للتجديد" : "أيام للتجديد");
+          ? `ڕۆژی کارا${sep}بۆ کارتەکە`
+          : `${n === 1 ? "يوم نافذ" : n === 2 ? "يومان نافذان" : "أيام نافذة"}${sep}للبطاقة`;
+        const daysLeftUnit = miniUnitText(todayInfo.daysLeft, "\n");
         const actLabel = state.lang === "en"
           ? `Activated: ${actDateStr}`
           : state.lang === "ku"
@@ -1751,6 +1752,27 @@
           : state.lang === "ku"
           ? `نوێکردنەوە: ${nextDateStr}`
           : `تجديد: ${nextDateStr}`;
+
+        const mkAct = (str) => state.lang === "en" ? `Activated: ${str}` : state.lang === "ku" ? `چالاککردن: ${str}` : `تفعيل: ${str}`;
+        const mkRenew = (str) => state.lang === "en" ? `Renews: ${str}` : state.lang === "ku" ? `نوێکردنەوە: ${str}` : `تجديد: ${str}`;
+        const pad2 = (n) => String(n).padStart(2, "0");
+        const forecast = [];
+        for (let i = 0; i < 60; i++) {
+          const d = new Date(today);
+          d.setDate(d.getDate() + i);
+          const info = getCycleInfo(d);
+          const act = new Date(d);
+          act.setDate(act.getDate() - info.cycleIndex);
+          const nxt = new Date(d);
+          nxt.setDate(nxt.getDate() + info.daysLeft);
+          forecast.push({
+            d: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`,
+            num: fmtPlainNum(info.daysLeft),
+            unit: miniUnitText(info.daysLeft, "\n"),
+            act: mkAct(`${fmtPlainNum(act.getDate())} ${t.months[act.getMonth()]}`),
+            renew: mkRenew(`${fmtPlainNum(nxt.getDate())} ${t.months[nxt.getMonth()]}`)
+          });
+        }
 
         // Sync home-screen widget preview (2x2) and native Android bridge
         const wpDateText = `${weekdayName} ${fmtPlainNum(today.getDate())} ${monthNameToday}`;
@@ -1767,7 +1789,7 @@
         try {
           if (window.SaroshtBridge && window.SaroshtBridge.syncWidget) {
             window.SaroshtBridge.syncWidget(JSON.stringify({
-              appTitle: "سروشت",
+              appTitle: "تقويم البطاقة البنزين",
               dateText: wpDateText,
               cycleText: wpCycleText,
               countdownText: t.countdownFmt(todayInfo.daysLeft, nextDateStr),
@@ -1778,6 +1800,7 @@
               daysLeftUnit: daysLeftUnit,
               activationText: actLabel,
               renewalText: renewLabel,
+              forecast: forecast,
               startDate: state.startDate,
               cycleLength: Number(state.cycleLength) || 5,
               cycleName: state.cycleName || "دور العمل الأول",

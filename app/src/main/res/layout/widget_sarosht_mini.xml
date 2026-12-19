@@ -11,9 +11,14 @@
 
     <TextView
         android:id="@+id/widget_mini_title"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="سروشت"
+        android:gravity="center"
+        android:maxLines="1"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeMaxTextSize="12sp"
+        android:text="تقويم البطاقة البنزين"
         android:textColor="#9ce8ff"
         android:textSize="12sp"
         android:textStyle="bold" />
@@ -39,11 +44,12 @@
             android:id="@+id/widget_mini_days_unit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="يوم للتجديد"
+            android:gravity="center"
+            android:text="أيام نافذة\nللبطاقة"
             android:textColor="#e6f9ff"
             android:textSize="9sp"
             android:textStyle="bold"
-            android:maxLines="1" />
+            android:maxLines="2" />
     </LinearLayout>
 
     <TextView

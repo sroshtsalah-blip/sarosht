@@ -70,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
                         .putString("daysLeftUnit", obj.optString("daysLeftUnit", "يوم للتجديد"))
                         .putString("activationText", obj.optString("activationText", ""))
                         .putString("renewalText", obj.optString("renewalText", ""))
+                        .putString("forecast", obj.optJSONArray("forecast") != null ? obj.optJSONArray("forecast").toString() : "[]")
                         .apply();
                 runOnUiThread(() -> {
                     SaroshtWidgetProvider.refreshAll(MainActivity.this);
@@ -81,12 +82,12 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public void pinMiniWidget() {
-            requestPin(SaroshtMiniWidgetProvider.class, "اختر سروشت - تفعيل وتجديد البطاقة (2×2)");
+            requestPin(SaroshtMiniWidgetProvider.class, "تقويم البطاقة البنزين - أيام نافذة للبطاقة (2×2)");
         }
 
         @JavascriptInterface
         public void pinWidget() {
-            requestPin(SaroshtWidgetProvider.class, "اختر سروشت - شاشة كاملة (4×2)");
+            requestPin(SaroshtWidgetProvider.class, "تقويم البطاقة البنزين - شاشة كاملة (4×2)");
         }
 
         private void requestPin(Class<?> providerClass, String fallbackMsg) {

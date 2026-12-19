@@ -35,7 +35,7 @@ public class SaroshtWidgetProvider extends AppWidgetProvider {
         String dayNumber = prefs.getString("dayNumber", "١");
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_sarosht);
-        views.setTextViewText(R.id.widget_title, "سروشت");
+        views.setTextViewText(R.id.widget_title, "تقويم البطاقة البنزين");
         views.setTextViewText(R.id.widget_date, dateText);
         views.setTextViewText(R.id.widget_cycle, cycleText);
         views.setTextViewText(R.id.widget_spend, spendText);

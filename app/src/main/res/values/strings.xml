@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سروشت</string>
+    <string name="widget_wide_label">سروشت - شاشة كاملة (4×2)</string>
+    <string name="widget_mini_label">سروشت - تفعيل وتجديد البطاقة (2×2)</string>
+    <string name="widget_desc">تعرض تاريخ اليوم، رقم يوم دورة العمل، ومصروف التفويل الشهري.</string>
+    <string name="widget_mini_desc">أداة مصغرة 2×2 تعرض يوم تفعيل البطاقة وعدد الأيام المتبقية لتجديد البطاقة الجديدة.</string>
+</resources>

@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a24" />
+  <title>تقويم البطاقة البنزين</title>
+  <style>
+    :root {
+      --bg-deep: #04081e;
+      --bg-mid: #0a1442;
+      --card-bg: rgba(9, 20, 62, 0.78);
+      --card-inset: rgba(5, 12, 38, 0.85);
+      --cyan: #00d2ff;
+      --blue: #0066ff;
+      --purple: #9d2bff;
+      --magenta: #d926ff;
+      --mint: #2cff9a;
+      --neon-green: #38ff7a;
+      --text: #f3f7ff;
+      --muted: #b6c4e6;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text);
+      font-family: "Tajawal", "Cairo", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      line-height: 1.4;
+    }
+
+    body {
+      position: relative;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(0, 140, 255, 0.35), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 15% 40%, rgba(168, 45, 255, 0.25), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 90% 70%, rgba(0, 180, 255, 0.22), transparent 60%),
+        linear-gradient(180deg, #050a24 0%, #070e30 45%, #04081d 100%);
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
+    }
+
+    /* Animated ambient wave ribbons matching reference art */
+    .bg-ribbons {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-ribbons svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.72;
+    }
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 14% 22%, rgba(0, 230, 255, 0.8), transparent),
+        radial-gradient(2px 2px at 84% 18%, rgba(217, 38, 255, 0.8), transparent),
+        radial-gradient(1.8px 1.8px at 26% 62%, rgba(120, 220, 255, 0.7), transparent),
+        radial-gradient(2.2px 2.2px at 78% 54%, rgba(200, 110, 255, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 52% 84%, rgba(0, 210, 255, 0.7), transparent),
+        radial-gradient(1.8px 1.8px at 8% 88%, rgba(180, 80, 255, 0.6), transparent);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.95; }
+    }
+
+    /* App Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Neon Gradient Border Card Base */
+    .neon-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid transparent;
+      background-clip: padding-box;
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .neon-card::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(0, 224, 255, 0.9), rgba(60, 110, 255, 0.65), rgba(200, 60, 255, 0.85));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px 2px;
+    }
+
+    .lang-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, rgba(18, 42, 108, 0.9), rgba(8, 18, 56, 0.92));
+      border: 1.5px solid rgba(0, 210, 255, 0.6);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(0, 180, 255, 0.25), inset 0 1px 0 rgba(255,255,255,0.18);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+    .lang-pill:active { transform: scale(0.96); }
+    .lang-pill svg.globe { width: 20px; height: 20px; color: #2ad8ff; flex-shrink: 0; }
+    .lang-pill svg.chev { width: 14px; height: 14px; color: #d6e4ff; flex-shrink: 0; }
+
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      inset-inline-start: 0;
+      min-width: 150px;
+      background: rgba(9, 18, 54, 0.97);
+      border: 1.5px solid rgba(0, 210, 255, 0.55);
+      border-radius: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      display: none;
+      z-index: 40;
+    }
+    .lang-dropdown.open { display: block; }
+    .lang-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: start;
+      transition: background 0.15s;
+    }
+    .lang-option:hover, .lang-option.active {
+      background: linear-gradient(90deg, rgba(0, 180, 255, 0.28), rgba(160, 45, 255, 0.22));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #2758ff, #8a2bff);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(0, 180, 255, 0.5), 0 0 26px rgba(170, 45, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(0, 210, 255, 0.45);
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #c5d4f7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 155px;
+    }
+
+    .icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 210, 255, 0.65);
+      background: radial-gradient(circle at 30% 25%, rgba(35, 76, 175, 0.9), rgba(10, 20, 62, 0.95));
+      color: #eaf2ff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(0, 170, 255, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:active { transform: scale(0.92) rotate(25deg); }
+
+    /* Hero Card */
+    .hero-card {
+      padding: 18px 16px 16px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(0, 180, 255, 0.42), rgba(0, 90, 255, 0.28) 42%, rgba(110, 32, 215, 0.35) 75%, rgba(10, 18, 60, 0.85) 100%);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.5),
+        0 0 28px rgba(0, 160, 255, 0.28),
+        0 0 42px rgba(170, 45, 255, 0.2);
+    }
+    .hero-card::before {
+      padding: 2px;
+      inset: -2px;
+      background: linear-gradient(135deg, #2be8ff 0%, #2f7cff 42%, #ff52e5 100%);
+    }
+
+    .hero-date {
+      font-size: 23px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      margin-bottom: 10px;
+    }
+    .hero-date .weekday-hi {
+      color: var(--mint);
+      text-shadow: 0 0 14px rgba(44, 255, 154, 0.55);
+    }
+
+    .cycle-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 20, 68, 0.62);
+      border: 1px solid rgba(110, 195, 255, 0.45);
+      font-size: 14px;
+      font-weight: 700;
+      color: #f0f6ff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .glow-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #a8f0ff, #0095ff);
+      box-shadow: 0 0 10px #00c8ff, 0 0 16px #0080ff;
+      flex-shrink: 0;
+    }
+
+    /* 3D Glowing Calendar Centerpiece */
+    .hero-calendar-wrap {
+      position: relative;
+      width: 190px;
+      height: 142px;
+      margin: 14px auto 10px;
+      display: grid;
+      place-items: center;
+    }
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      pointer-events: none;
+    }
+    .orbit-ring.r1 {
+      width: 178px;
+      height: 62px;
+      bottom: 8px;
+      border-bottom-color: rgba(0, 232, 255, 0.9);
+      border-left-color: rgba(140, 60, 255, 0.65);
+      transform: rotate(-8deg);
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.55);
+      animation: orbitPulse 4s ease-in-out infinite alternate;
+    }
+    .orbit-ring.r2 {
+      width: 150px;
+      height: 46px;
+      bottom: 10px;
+      border-top-color: rgba(200, 80, 255, 0.8);
+      border-right-color: rgba(0, 224, 255, 0.75);
+      transform: rotate(7deg);
+      box-shadow: 0 0 14px rgba(180, 60, 255, 0.45);
+    }
+    .orbit-pedestal {
+      position: absolute;
+      bottom: 2px;
+      width: 118px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0, 210, 255, 0.55), rgba(140, 45, 255, 0.35) 55%, transparent 75%);
+      border: 1px solid rgba(110, 220, 255, 0.55);
+      box-shadow: 0 0 22px rgba(0, 200, 255, 0.5);
+    }
+    @keyframes orbitPulse {
+      0% { transform: rotate(-8deg) scale(0.97); opacity: 0.8; }
+      100% { transform: rotate(-5deg) scale(1.03); opacity: 1; }
+    }
+
+    .cal-3d {
+      position: relative;
+      z-index: 2;
+      width: 106px;
+      height: 106px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #e7f0ff 78%, #cadcff 100%);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.42),
+        0 0 28px rgba(0, 180, 255, 0.55),
+        inset 0 -5px 0 rgba(120, 155, 230, 0.5);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: perspective(500px) rotateX(6deg);
+    }
+    .cal-3d-top {
+      height: 28px;
+      background: linear-gradient(180deg, #27a3ff, #0066ff);
+      border-bottom: 2px solid rgba(0, 75, 190, 0.35);
+      position: relative;
+    }
+    .cal-3d-rings {
+      position: absolute;
+      top: -11px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 21px;
+      z-index: 3;
+    }
+    .cal-3d-peg {
+      width: 12px;
+      height: 24px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #e7f2ff, #ffffff, #89b2f5);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+    .cal-3d-num {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      font-size: 56px;
+      font-weight: 900;
+      color: #0b2468;
+      line-height: 1;
+      text-shadow: 0 2px 0 rgba(255,255,255,0.8);
+    }
+
+    .next-cycle-pill {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 20, 68, 0.65);
+      border: 1px solid rgba(90, 180, 255, 0.38);
+      font-size: 14px;
+      font-weight: 700;
+      color: #f3f7ff;
+      margin-bottom: 12px;
+    }
+
+    .cycle-segments {
+      display: flex;
+      gap: 8px;
+      padding: 0 6px;
+    }
+    .cycle-seg {
+      flex: 1;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(200, 220, 255, 0.25);
+      transition: all 0.25s ease;
+    }
+    .cycle-seg.active {
+      background: linear-gradient(90deg, #00d2ff, #63f5ff, #2790ff);
+      box-shadow: 0 0 12px rgba(0, 220, 255, 0.9);
+    }
+    .cycle-seg.done {
+      background: rgba(110, 210, 255, 0.55);
+    }
+
+    /* Two KPI Cards Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .kpi-card {
+      padding: 13px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 92px;
+      background: linear-gradient(155deg, rgba(10, 26, 78, 0.85), rgba(14, 18, 60, 0.85));
+    }
+    .kpi-body {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #dce7ff;
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--neon-green);
+      text-shadow: 0 0 14px rgba(56, 255, 122, 0.48);
+      line-height: 1.1;
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: #c2d1f2;
+      font-weight: 600;
+    }
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 30%, rgba(45, 110, 255, 0.45), rgba(8, 22, 70, 0.92));
+      border: 1.5px solid rgba(70, 180, 255, 0.6);
+      box-shadow: 0 0 14px rgba(0, 160, 255, 0.28), inset 0 1px 0 rgba(255,255,255,0.2);
+      color: #7ccdff;
+      flex-shrink: 0;
+    }
+
+    /* Calendar Card */
+    .calendar-card {
+      padding: 16px 12px 14px;
+      background: linear-gradient(175deg, rgba(10, 25, 78, 0.88), rgba(14, 16, 62, 0.9));
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+    .cal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(0, 180, 255, 0.35);
+    }
+    .nav-pill-btn {
+      width: 38px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      border: 1.2px solid rgba(80, 175, 255, 0.6);
+      background: rgba(12, 30, 88, 0.85);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0, 160, 255, 0.22);
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .nav-pill-btn:active { transform: scale(0.92); background: rgba(0, 150, 255, 0.35); }
+
+    .weekdays-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+    .weekday-pill {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e4ecff;
+      padding: 6px 2px;
+      border-radius: 10px;
+      background: rgba(14, 28, 76, 0.85);
+      border: 1px solid rgba(90, 145, 255, 0.28);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .day-empty {
+      height: 44px;
+    }
+    .day-cell {
+      position: relative;
+      height: 44px;
+      border: none;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      color: #101730;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+    .day-cell:active { transform: scale(0.93); }
+
+    /* Cycle Color Palette matching reference image */
+    .c-yellow { background: linear-gradient(180deg, #ffeb5e, #f7c61b); }
+    .c-orange { background: linear-gradient(180deg, #ffc16b, #ff9138); }
+    .c-coral  { background: linear-gradient(180deg, #ff9994, #f56c69); }
+    .c-blue   { background: linear-gradient(180deg, #a7d0ff, #72acff); }
+    .c-mint   { background: linear-gradient(180deg, #86f9df, #42e0ba); }
+    .c-purple { background: linear-gradient(180deg, #e0c3ff, #bc91f8); }
+    .c-pink   { background: linear-gradient(180deg, #ffa4c2, #ff6c9d); }
+
+    .day-cell.today {
+      border: 2.5px solid #ffffff;
+      box-shadow:
+        0 0 0 2px rgba(0, 224, 255, 0.85),
+        0 0 18px rgba(0, 224, 255, 0.95),
+        inset 0 2px 0 rgba(255, 255, 255, 0.7);
+      z-index: 2;
+      transform: scale(1.04);
+    }
+
+    .day-badges {
+      position: absolute;
+      top: 3px;
+      inset-inline-end: 4px;
+      display: flex;
+      gap: 2px;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+    }
+    .badge-dot.fuel { background: #0047ff; border: 1px solid #fff; }
+    .badge-dot.note { background: #b800e6; border: 1px solid #fff; }
+
+    .cal-legend {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #dbe6ff;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .legend-hint {
+      font-size: 11px;
+      color: #b7c8ee;
+    }
+
+    .return-btn {
+      margin-top: 12px;
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #00cfff 0%, #2a6bff 52%, #c93bff 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 20px rgba(0, 150, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .return-btn:active { transform: scale(0.98); filter: brightness(1.08); }
+
+    /* Bottom Notes & Fuel Log Card */
+    .log-card {
+      padding: 14px 14px 14px;
+      background: linear-gradient(175deg, rgba(10, 26, 78, 0.85), rgba(8, 17, 52, 0.9));
+    }
+    .log-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .log-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .log-pill {
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 125, 118, 0.32);
+      border: 1px solid rgba(55, 240, 200, 0.55);
+      color: #6fffe2;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .log-box {
+      border-radius: 16px;
+      background: var(--card-inset);
+      border: 1px solid rgba(90, 150, 255, 0.2);
+      padding: 12px;
+      min-height: 62px;
+    }
+    .log-empty {
+      text-align: center;
+      color: #d6e2fc;
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 4px 6px;
+    }
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(20, 42, 108, 0.55);
+      border: 1px solid rgba(0, 200, 255, 0.28);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .log-item:hover { background: rgba(25, 55, 130, 0.72); }
+    .log-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .log-item-date {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #8eeeff;
+    }
+    .log-item-note {
+      font-size: 12px;
+      color: #d8e3fa;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .log-item-amount {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--neon-green);
+      white-space: nowrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 22, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px 18px 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, rgba(12, 26, 82, 0.98), rgba(7, 14, 46, 0.98));
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cddbf8;
+      margin-bottom: 5px;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      border-radius: 13px;
+      border: 1.5px solid rgba(80, 165, 255, 0.42);
+      background: rgba(4, 10, 34, 0.85);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 210, 255, 0.35);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(0, 210, 255, 0.45);
+      background: rgba(0, 140, 255, 0.16);
+      color: #9be8ff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn:active { background: rgba(0, 210, 255, 0.38); }
+    .credit-line {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #9be8ff;
+      opacity: 0.85;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn-primary, .btn-danger, .btn-secondary {
+      flex: 1;
+      height: 42px;
+      border: none;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #00cfff, #2968ff, #c23bff);
+      color: #fff;
+    }
+    .btn-danger {
+      background: rgba(255, 72, 100, 0.22);
+      border: 1px solid rgba(255, 95, 120, 0.6);
+      color: #ff9eb0;
+      flex: 0.6;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e6eeff;
+    }
+
+
+    .widget-preview-2x2 {
+      margin: 10px auto 0;
+      width: 176px;
+      min-height: 176px;
+      padding: 13px 12px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 25%, rgba(0, 190, 255, 0.34), rgba(10, 22, 74, 0.96) 58%, rgba(44, 14, 92, 0.98) 100%);
+      border: 2px solid #28d8ff;
+      box-shadow: 0 10px 26px rgba(0, 150, 255, 0.32), inset 0 1px 0 rgba(255,255,255,0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 6px;
+    }
+    .wp2-title { font-size: 12px; color: #9ce8ff; font-weight: 900; letter-spacing: 0.2px; }
+    .wp2-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #2cb6ff 0%, #005eff 100%);
+      border: 1.5px solid #a8f2ff;
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+    }
+    .wp2-num { font-size: 30px; font-weight: 900; color: #ffffff; }
+    .wp2-unit { white-space: pre-line; text-align: center; font-size: 9.5px; font-weight: 800; color: #e2f7ff; margin-top: 2px; }
+    .wp2-pill {
+      width: 100%;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: rgba(5, 14, 46, 0.72);
+      border: 1px solid rgba(110, 195, 255, 0.38);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #eaf2ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wp2-renew {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #38ff7a;
+      text-shadow: 0 0 8px rgba(56, 255, 122, 0.45);
+    }
+    .wp-label {
+      font-size: 11.5px;
+      color: #b7c8ee;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+
+    .day-cell.refueled {
+      box-shadow:
+        0 0 0 2px #2cff9a,
+        0 4px 12px rgba(44, 255, 154, 0.35),
+        inset 0 2px 0 rgba(255, 255, 255, 0.45);
+    }
+    .day-cell.today.refueled {
+      box-shadow:
+        0 0 0 2.5px #2cff9a,
+        0 0 18px rgba(0, 224, 255, 0.95),
+        inset 0 2px 0 rgba(255, 255, 255, 0.7);
+    }
+    .fuel-chip-badge {
+      position: absolute;
+      bottom: 2px;
+      inset-inline-start: 3px;
+      font-size: 11px;
+      line-height: 1;
+      background: rgba(6, 22, 60, 0.88);
+      border: 1px solid #2cff9a;
+      border-radius: 6px;
+      padding: 1px 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .refuel-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(44, 255, 154, 0.45);
+      background: rgba(14, 52, 46, 0.38);
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .refuel-toggle.active {
+      background: rgba(20, 120, 82, 0.52);
+      border-color: #2cff9a;
+      box-shadow: 0 0 14px rgba(44, 255, 154, 0.28);
+    }
+    .refuel-toggle-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ecfff6;
+    }
+    .refuel-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid #2cff9a;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #052517;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    .refuel-toggle.active .refuel-check {
+      background: #2cff9a;
+    }
+    .pin-widget-btn {
+      margin-top: 8px;
+      width: 100%;
+      height: 38px;
+      border-radius: 99px;
+      border: 1.2px solid rgba(0, 224, 255, 0.65);
+      background: linear-gradient(90deg, rgba(0, 160, 255, 0.28), rgba(155, 45, 255, 0.28));
+      color: #eef8ff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pin-widget-btn:active { transform: scale(0.98); }
+    .log-refuel-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #2cff9a;
+      background: rgba(20, 120, 82, 0.35);
+      border: 1px solid rgba(44, 255, 154, 0.55);
+      border-radius: 99px;
+      padding: 1px 7px;
+      margin-inline-start: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(12, 28, 86, 0.96);
+      border: 1.5px solid rgba(0, 224, 255, 0.7);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 375px) {
+      .hero-date { font-size: 20px; }
+      .kpi-value { font-size: 22px; }
+      .day-cell { height: 40px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Neon Waves -->
+  <div class="bg-ribbons" aria-hidden="true">
+    <svg viewBox="0 0 480 960" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="waveL" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00d2ff" stop-opacity="0.7" />
+          <stop offset="50%" stop-color="#7c2bff" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#0095ff" stop-opacity="0.45" />
+        </linearGradient>
+        <linearGradient id="waveR" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3b5bff" stop-opacity="0.65" />
+          <stop offset="55%" stop-color="#d926ff" stop-opacity="0.75" />
+          <stop offset="100%" stop-color="#00d2ff" stop-opacity="0.4" />
+        </linearGradient>
+      </defs>
+      <path d="M-40,120 C85,220 -20,380 42,520 C90,630 -35,760 28,940" fill="none" stroke="url(#waveL)" stroke-width="26" opacity="0.28" />
+      <path d="M-30,145 C75,245 -10,395 36,530 C76,640 -28,770 22,950" fill="none" stroke="#45e3ff" stroke-width="3" opacity="0.7" />
+      <path d="M520,60 C395,180 515,340 442,490 C385,610 510,760 448,960" fill="none" stroke="url(#waveR)" stroke-width="28" opacity="0.32" />
+      <path d="M510,85 C410,195 505,355 445,500 C395,620 500,770 452,960" fill="none" stroke="#f055ff" stroke-width="3" opacity="0.78" />
+    </svg>
+  </div>
+  <div class="sparkle-layer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div style="position: relative;">
+        <button id="langBtn" class="lang-pill" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="9.5"/>
+            <ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>
+            <path d="M3 9h18M3 15h18"/>
+          </svg>
+          <span id="langLabel">العربية</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div id="langDropdown" class="lang-dropdown" role="listbox">
+          <button type="button" class="lang-option active" data-lang="ar">العربية <span>AR</span></button>
+          <button type="button" class="lang-option" data-lang="ku">کوردی سۆرانی <span>KU</span></button>
+          <button type="button" class="lang-option" data-lang="en">English <span>EN</span></button>
+        </div>
+      </div>
+
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="16" rx="3.5" fill="#f0f6ff"/>
+            <path d="M3 8.5A3.5 3.5 0 016.5 5h11A3.5 3.5 0 0121 8.5V10H3V8.5z" fill="#ff477e"/>
+            <rect x="7" y="2.8" width="2.5" height="4.2" rx="1.2" fill="#e2eeff"/>
+            <rect x="14.5" y="2.8" width="2.5" height="4.2" rx="1.2" fill="#e2eeff"/>
+            <circle cx="8" cy="14" r="1.3" fill="#2d68ff"/>
+            <circle cx="12" cy="14" r="1.3" fill="#2d68ff"/>
+            <circle cx="16" cy="14" r="1.3" fill="#9a2bff"/>
+            <circle cx="8" cy="17.5" r="1.3" fill="#2d68ff"/>
+            <circle cx="12" cy="17.5" r="1.3" fill="#00b4ff"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div id="appTitle" class="brand-title">تقويم البطاقة البنزين</div>
+          <div id="appSub" class="brand-sub">تقويم دورة العمل والتفويل</div>
+        </div>
+      </div>
+
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="الإعدادات">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.6-.22l-2.39.96a7.28 7.28 0 00-1.63-.94l-.36-2.54a.5.5 0 00-.49-.42h-3.84a.5.5 0 00-.49.42l-.36 2.54c-.58.23-1.13.54-1.63.94l-2.39-.96a.5.5 0 00-.6.22L2.7 8.84a.5.5 0 00.12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 00-.12.64l1.92 3.32c.13.22.4.31.6.22l2.39-.96c.5.4 1.05.71 1.63.94l.36 2.54c.04.24.25.42.49.42h3.84c.24 0 .45-.18.49-.42l.36-2.54c.58-.23 1.13-.54 1.63-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1112 8.5a3.5 3.5 0 010 7z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hero Status Card -->
+    <section class="neon-card hero-card" aria-label="حالة اليوم">
+      <div id="heroDate" class="hero-date">اليوم: <span class="weekday-hi">السبت</span> ١٩ كانون الأول</div>
+      <div class="cycle-badge">
+        <span class="glow-dot" aria-hidden="true"></span>
+        <span id="heroCycleText">دور العمل الأول – اليوم ٤ من ٥</span>
+      </div>
+
+      <div class="hero-calendar-wrap" aria-hidden="true">
+        <div class="orbit-ring r1"></div>
+        <div class="orbit-ring r2"></div>
+        <div class="orbit-pedestal"></div>
+        <div class="cal-3d">
+          <div class="cal-3d-rings">
+            <span class="cal-3d-peg"></span>
+            <span class="cal-3d-peg"></span>
+          </div>
+          <div class="cal-3d-top"></div>
+          <div id="heroBigDay" class="cal-3d-num">٤</div>
+        </div>
+      </div>
+
+      <div id="heroCountdown" class="next-cycle-pill">باقي أيام على الدور القادم</div>
+      <div id="cycleSegments" class="cycle-segments"></div>
+    </section>
+
+    <!-- Two KPI Cards -->
+    <section class="kpi-grid">
+      <div class="neon-card kpi-card">
+        <div class="kpi-body">
+          <div id="kpiBudgetLabel" class="kpi-label">مصروف الشهر (كانون الأول)</div>
+          <div id="kpiBudgetVal" class="kpi-value">٠</div>
+          <div id="kpiBudgetSub" class="kpi-sub">٠ تفويلات</div>
+        </div>
+        <div class="kpi-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 7h-1V6a3 3 0 00-3-3H6a3 3 0 00-3 3v12a3 3 0 003 3h13a2 2 0 002-2V9a2 2 0 00-2-2zm-1 0H6a1 1 0 010-2h9a1 1 0 011 1v1zm1 10h-3a2 2 0 010-4h3v4z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="neon-card kpi-card">
+        <div class="kpi-body">
+          <div id="kpiAvgLabel" class="kpi-label">متوسط التفويل</div>
+          <div id="kpiAvgVal" class="kpi-value">٠</div>
+          <div id="kpiAvgSub" class="kpi-sub">المجموع الكلي: د.ع</div>
+        </div>
+        <div class="kpi-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 19h16v2H4v-2zm2-7h3v5H6v-5zm5-5h3v10h-3V7zm5 3h3v7h-3v-7z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Monthly Calendar -->
+    <section class="neon-card calendar-card" aria-label="التقويم الشهري">
+      <div class="cal-header">
+        <button id="prevMonthBtn" class="nav-pill-btn" type="button" aria-label="الشهر السابق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path d="M9 6l6 6-6 6"/>
+          </svg>
+        </button>
+        <div id="calMonthTitle" class="cal-title">كانون الأول ٢٠٢٦</div>
+        <button id="nextMonthBtn" class="nav-pill-btn" type="button" aria-label="الشهر القادم">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path d="M15 6l-6 6 6 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="weekdaysRow" class="weekdays-row"></div>
+      <div id="daysGrid" class="days-grid"></div>
+
+      <div class="cal-legend">
+        <div class="legend-row">
+          <span class="legend-item">★ <span id="legCycle">أيام دور العمل</span></span>
+          <span class="legend-item">⛽ <span id="legFuel">تم التفويل</span></span>
+          <span class="legend-item"><span class="badge-dot note" style="display:inline-block;"></span> <span id="legNote">ملاحظة</span></span>
+        </div>
+        <div id="legHint" class="legend-hint">اضغط على أي يوم لتسجيل مبلغ التفويل أو ملاحظة</div>
+      </div>
+
+      <button id="returnTodayBtn" class="return-btn" type="button">
+        <span>‹</span>
+        <span id="returnTodayText">رجوع لهذا الشهر</span>
+      </button>
+    </section>
+
+    <!-- Fuel & Notes Log Card -->
+    <section class="neon-card log-card" aria-label="التفويل والملاحظات">
+      <div class="log-header">
+        <div class="log-title-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#cde0ff">
+            <path d="M6 2h9l5 5v15a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.8H8V12zm0 4h8v1.8H8V16z"/>
+          </svg>
+          <span id="logSectionTitle">التفويل والملاحظات</span>
+        </div>
+        <div id="logMonthPill" class="log-pill">شهر كانون الأول - د.ع</div>
+      </div>
+      <div class="log-box" id="logContainer">
+        <div class="log-empty">ما مسجل تفويل لحد الآن، اضغط على أي يوم بالتقويم حتى تسجل مبلغ التفويل أو ملاحظة.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Day Edit Modal -->
+  <div id="dayModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="neon-card modal-sheet">
+      <div class="modal-head">
+        <div id="dayModalTitle" class="modal-title">تسجيل يوم</div>
+        <button id="closeDayModal" class="modal-close" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div id="refuelToggle" class="refuel-toggle" role="switch" aria-checked="false" tabindex="0">
+        <span class="refuel-toggle-text">⛽ <span id="lblRefueled">تم التفويل في هذا اليوم</span></span>
+        <span id="refuelCheck" class="refuel-check"></span>
+      </div>
+      <div class="field">
+        <label id="lblAmount" for="entryAmount">مبلغ التفويل</label>
+        <input id="entryAmount" type="number" inputmode="numeric" min="0" placeholder="0" />
+        <div class="quick-chips">
+          <button type="button" class="chip-btn" data-amt="5000">5,000</button>
+          <button type="button" class="chip-btn" data-amt="10000">10,000</button>
+          <button type="button" class="chip-btn" data-amt="15000">15,000</button>
+          <button type="button" class="chip-btn" data-amt="25000">25,000</button>
+          <button type="button" class="chip-btn" data-amt="50000">50,000</button>
+        </div>
+      </div>
+      <div class="field">
+        <label id="lblNote" for="entryNote">ملاحظة</label>
+        <textarea id="entryNote" rows="3" placeholder="مثال: تفويل كامل، تبديل دهن، ملاحظة مهمة..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button id="saveEntryBtn" class="btn-primary" type="button">حفظ</button>
+        <button id="deleteEntryBtn" class="btn-danger" type="button">حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="neon-card modal-sheet">
+      <div class="modal-head">
+        <div id="settingsModalTitle" class="modal-title">إعدادات التطبيق</div>
+        <button id="closeSettingsModal" class="modal-close" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div class="field">
+        <label id="lblCycleName" for="setCycleName">اسم الدورة</label>
+        <input id="setCycleName" type="text" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label id="lblCycleLen" for="setCycleLen">عدد أيام الدورة</label>
+          <input id="setCycleLen" type="number" min="1" max="30" />
+        </div>
+        <div class="field">
+          <label id="lblCurrency" for="setCurrency">العملة</label>
+          <input id="setCurrency" type="text" maxlength="8" />
+        </div>
+      </div>
+      <div class="field">
+        <label id="lblStartDate" for="setStartDate">تاريخ بداية أول دورة</label>
+        <input id="setStartDate" type="date" />
+      </div>
+      <div id="wpLabel" class="wp-label">معاينة الأداة المصغرة (2×2) - تفعيل وتجديد البطاقة</div>
+      <div class="widget-preview-2x2" id="widgetPreviewBox">
+        <div class="wp2-title">تقويم البطاقة البنزين</div>
+        <div class="wp2-ring">
+          <div id="wp2Num" class="wp2-num">٢</div>
+          <div id="wp2Unit" class="wp2-unit">يوم للتجديد</div>
+        </div>
+        <div id="wp2Activate" class="wp2-pill">تفعيل: ١٦ كانون الأول</div>
+        <div id="wp2Renew" class="wp2-renew">تجديد: ٢١ كانون الأول</div>
+      </div>
+      <button id="pinMiniWidgetBtn" type="button" class="pin-widget-btn">📌 إضافة أداة 2×2 (تفعيل البطاقة) للشاشة</button>
+      <button id="pinWidgetBtn" type="button" class="pin-widget-btn" style="margin-top:6px;">📌 إضافة الأداة الكاملة (4×2) للشاشة</button>
+      <div class="modal-actions">
+        <button id="saveSettingsBtn" class="btn-primary" type="button">حفظ الإعدادات</button>
+        <button id="resetDataBtn" class="btn-secondary" type="button">تصفير السجلات</button>
+      </div>
+      <div id="creditLine" class="credit-line">تم تصميم وبرمجة بواسطة: سروشت</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sarosht_calendar_v2";
+      const CYCLE_COLORS = ["c-yellow", "c-orange", "c-coral", "c-blue", "c-mint", "c-purple", "c-pink"];
+
+      const I18N = {
+        ar: {
+          dir: "rtl",
+          langName: "العربية",
+          appSub: "تقويم دورة العمل والتفويل",
+          todayPrefix: "اليوم:",
+          cycleFmt: (name, d, len) => `${name} – اليوم ${toArNum(d)} من ${toArNum(len)}`,
+          countdownFmt: (days, nextDateStr) =>
+            days === 1
+              ? `باقي يوم واحد على الدورة الجاية (${nextDateStr})`
+              : days === 2
+              ? `باقي يومين على الدورة الجاية (${nextDateStr})`
+              : `باقي ${toArNum(days)} أيام على الدورة الجاية (${nextDateStr})`,
+          budgetLabel: (m) => `مصروف الشهر (${m})`,
+          refillsCount: (n) => `${toArNum(n)} تفويلات`,
+          avgLabel: "متوسط التفويل",
+          totalPrefix: (curr) => `المجموع الكلي: ${curr}`,
+          legCycle: "أيام دور العمل",
+          legFuel: "تم التفويل", lblRefueled: "تم التفويل في هذا اليوم", refuelBadge: "تم التفويل", pinBtn: "📌 إضافة الشاشة المصغرة إلى شاشة الهاتف", pinHint: "هذا الزر يشتغل فقط من داخل التطبيق المثبّت (APK). افتح تطبيق سروشت من أيقونته مو من المتصفح",
+          legNote: "ملاحظة",
+          legHint: "اضغط على أي يوم لتسجيل مبلغ التفويل أو ملاحظة",
+          returnToday: "رجوع لهذا الشهر",
+          logTitle: "التفويل والملاحظات",
+          logPill: (m, curr) => `شهر ${m} - ${curr}`,
+          emptyLog: "ما مسجل تفويل لحد الآن، اضغط على أي يوم بالتقويم حتى تسجل مبلغ التفويل أو ملاحظة.",
+          dayModalTitle: "تسجيل يوم",
+          lblAmount: "مبلغ التفويل",
+          lblNote: "ملاحظة",
+          notePlaceholder: "مثال: تفويل كامل، تبديل دهن، ملاحظة مهمة...",
+          save: "حفظ",
+          del: "حذف",
+          settingsTitle: "إعدادات التطبيق",
+          lblAppTitle: "اسم التطبيق",
+          lblCycleName: "اسم الدورة",
+          lblCycleLen: "عدد أيام الدورة",
+          lblCurrency: "العملة",
+          lblStartDate: "تاريخ بداية أول دورة",
+          saveSettings: "حفظ الإعدادات",
+          resetData: "تصفير السجلات",
+          savedToast: "تم الحفظ بنجاح",
+          deletedToast: "تم حذف السجل",
+          resetToast: "تم تصفير جميع السجلات",
+          weekdays: ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"],
+          weekdaysFull: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
+          months: [
+            "كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران",
+            "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول"
+          ],
+          useArDigits: true
+        },
+        ku: {
+          dir: "rtl",
+          langName: "کوردی",
+          appSub: "ڕۆژژمێری خولی کار و بەنزین",
+          todayPrefix: "ئەمڕۆ:",
+          cycleFmt: (name, d, len) => `${name} – ڕۆژی ${toArNum(d)} لە ${toArNum(len)}`,
+          countdownFmt: (days, nextDateStr) =>
+            days === 1
+              ? `یەک ڕۆژ ماوە بۆ خولی داهاتوو (${nextDateStr})`
+              : `${toArNum(days)} ڕۆژ ماوە بۆ خولی داهاتوو (${nextDateStr})`,
+          budgetLabel: (m) => `خەرجی مانگ (${m})`,
+          refillsCount: (n) => `${toArNum(n)} جار پڕکردنەوە`,
+          avgLabel: "ناوەندی پڕکردنەوە",
+          totalPrefix: (curr) => `کۆی گشتی: ${curr}`,
+          legCycle: "ڕۆژانی خولی کار",
+          legFuel: "بەنزین پڕکراوە", lblRefueled: "ئەمڕۆ بەنزین پڕکراوەتەوە", refuelBadge: "پڕکراوەتەوە", pinBtn: "📌 زیادکردنی ویجێت بۆ سەر شاشە", pinHint: "ئەم دوگمەیە تەنها لە ناو ئەپی دامەزراوەوە (APK) کاردەکات، نەک لە براوزەر",
+          legNote: "تێبینی",
+          legHint: "کلیک لە هەر ڕۆژێک بکە بۆ تۆمارکردنی بڕی بەنزین یان تێبینی",
+          returnToday: "گەڕانەوە بۆ ئەم مانگە",
+          logTitle: "پڕکردنەوە و تێبینییەکان",
+          logPill: (m, curr) => `مانگی ${m} - ${curr}`,
+          emptyLog: "هێشتا هیچ تۆمارێک نییە، کلیک لە هەر ڕۆژێک بکە بۆ تۆمارکردنی بەنزین یان تێبینی.",
+          dayModalTitle: "تۆماری ڕۆژ",
+          lblAmount: "بڕی پارەی بەنزین",
+          lblNote: "تێبینی",
+          notePlaceholder: "نموونە: پڕکردنەوەی تەواو، گۆڕینی ڕۆن...",
+          save: "پاشەکەوتکردن",
+          del: "سڕینەوە",
+          settingsTitle: "ڕێکخستنەکانی ئەپ",
+          lblAppTitle: "ناوی ئەپ",
+          lblCycleName: "ناوی خول",
+          lblCycleLen: "ژمارەی ڕۆژانی خول",
+          lblCurrency: "دراو",
+          lblStartDate: "بەرواری دەستپێکی یەکەم خول",
+          saveSettings: "پاشەکەوتکردنی ڕێکخستن",
+          resetData: "سڕینەوەی هەموو تۆمارەکان",
+          savedToast: "بە سەرکەوتوویی پاشەکەوت کرا",
+          deletedToast: "تۆمار سڕایەوە",
+          resetToast: "هەموو تۆمارەکان سڕانەوە",
+          weekdays: ["شەممە", "یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی"],
+          weekdaysFull: ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"],
+          months: [
+            "کانوونی دووەم", "شوبات", "ئازار", "نیسان", "ئایار", "حوزەیران",
+            "تەمموز", "ئاب", "ئەیلوول", "تشرینی یەکەم", "تشرینی دووەم", "کانوونی یەکەم"
+          ],
+          useArDigits: true
+        },
+        en: {
+          dir: "ltr",
+          langName: "English",
+          appSub: "Shift Cycle & Fuel Tracker",
+          todayPrefix: "Today:",
+          cycleFmt: (name, d, len) => `${name} – Day ${d} of ${len}`,
+          countdownFmt: (days, nextDateStr) =>
+            days === 1
+              ? `1 day until next cycle (${nextDateStr})`
+              : `${days} days until next cycle (${nextDateStr})`,
+          budgetLabel: (m) => `Monthly Spend (${m})`,
+          refillsCount: (n) => `${n} refill${n === 1 ? "" : "s"}`,
+          avgLabel: "Avg Refill",
+          totalPrefix: (curr) => `Total in ${curr}`,
+          legCycle: "Cycle Days",
+          legFuel: "Refueled", lblRefueled: "Refueled on this day", refuelBadge: "Refueled", pinBtn: "📌 Add Widget to Home Screen", pinHint: "Works only inside the installed APK app, not in a browser",
+          legNote: "Note",
+          legHint: "Tap any day to log a fuel refill or note",
+          returnToday: "Back to This Month",
+          logTitle: "Refills & Notes",
+          logPill: (m, curr) => `${m} - ${curr}`,
+          emptyLog: "No refills logged yet. Tap any day on the calendar to add a fuel amount or note.",
+          dayModalTitle: "Day Entry",
+          lblAmount: "Fuel Amount",
+          lblNote: "Note",
+          notePlaceholder: "e.g., Full tank, oil change, reminder...",
+          save: "Save",
+          del: "Delete",
+          settingsTitle: "App Settings",
+          lblAppTitle: "App Name",
+          lblCycleName: "Cycle Name",
+          lblCycleLen: "Cycle Length (days)",
+          lblCurrency: "Currency",
+          lblStartDate: "First Cycle Start Date",
+          saveSettings: "Save Settings",
+          resetData: "Clear All Logs",
+          savedToast: "Saved successfully",
+          deletedToast: "Entry deleted",
+          resetToast: "All logs cleared",
+          weekdays: ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"],
+          weekdaysFull: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          months: [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+          ],
+          useArDigits: false
+        }
+      };
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      function isoDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function defaultStartDate() {
+        const d = new Date(today);
+        d.setDate(d.getDate() - 3);
+        return isoDate(d);
+      }
+
+      const defaultState = {
+        lang: "ar",
+        cycleName: "دور العمل الأول",
+        cycleLength: 5,
+        currency: "د.ع",
+        startDate: defaultStartDate(),
+        entries: {}
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState,
+            ...parsed,
+            entries: parsed.entries && typeof parsed.entries === "object" ? parsed.entries : {}
+          };
+        } catch (e) {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let viewYear = today.getFullYear();
+      let viewMonth = today.getMonth();
+      let selectedDateKey = null;
+      let selectedRefueled = false;
+      let toastTimer = null;
+
+      function toArNum(val) {
+        const s = String(val);
+        return s.replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+      }
+
+      function fmtNum(val) {
+        const n = Math.round(Number(val) || 0);
+        return n.toLocaleString("en-US");
+      }
+
+      function fmtPlainNum(val) {
+        const s = String(val);
+        return I18N[state.lang].useArDigits ? toArNum(s) : s;
+      }
+
+      function dayDiff(a, b) {
+        const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+        const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+        return Math.floor((utcB - utcA) / 86400000);
+      }
+
+      function getCycleInfo(dateObj) {
+        const parts = (state.startDate || defaultStartDate()).split("-").map(Number);
+        const start = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+        const len = Math.max(1, Number(state.cycleLength) || 5);
+        const diff = dayDiff(start, dateObj);
+        const mod = ((diff % len) + len) % len;
+        const cycleNumber = Math.floor(diff / len) + 1;
+        return {
+          dayInCycle: mod + 1,
+          cycleIndex: mod,
+          cycleNumber,
+          daysLeft: len - mod,
+          colorClass: CYCLE_COLORS[Math.abs(cycleNumber - 1) % CYCLE_COLORS.length]
+        };
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function render() {
+        const t = I18N[state.lang] || I18N.ar;
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = t.dir;
+
+        document.getElementById("langLabel").textContent = t.langName;
+        document.querySelectorAll(".lang-option").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.lang === state.lang);
+        });
+
+        document.getElementById("appTitle").textContent = "تقويم البطاقة البنزين";
+        document.getElementById("appSub").textContent = t.appSub;
+
+        // Hero Section
+        const todayInfo = getCycleInfo(today);
+        const weekdayName = t.weekdaysFull[today.getDay()];
+        const monthNameToday = t.months[today.getMonth()];
+        document.getElementById("heroDate").innerHTML =
+          `${t.todayPrefix} <span class="weekday-hi">${weekdayName}</span> ${fmtPlainNum(today.getDate())} ${monthNameToday}`;
+
+        document.getElementById("heroCycleText").textContent =
+          t.cycleFmt(state.cycleName || "دور العمل الأول", todayInfo.dayInCycle, state.cycleLength);
+        document.getElementById("heroBigDay").textContent = fmtPlainNum(todayInfo.dayInCycle);
+
+        const nextCycleDate = new Date(today);
+        nextCycleDate.setDate(nextCycleDate.getDate() + todayInfo.daysLeft);
+        const nextDateStr = `${fmtPlainNum(nextCycleDate.getDate())} ${t.months[nextCycleDate.getMonth()]}`;
+        document.getElementById("heroCountdown").textContent = t.countdownFmt(todayInfo.daysLeft, nextDateStr);
+
+        // Progress Segments
+        const segWrap = document.getElementById("cycleSegments");
+        const segCount = Math.min(Number(state.cycleLength) || 5, 10);
+        const activeSeg = Math.min(segCount, Math.ceil((todayInfo.dayInCycle / state.cycleLength) * segCount));
+        segWrap.innerHTML = "";
+        for (let i = 1; i <= segCount; i++) {
+          const seg = document.createElement("div");
+          seg.className = "cycle-seg" + (i === activeSeg ? " active" : i < activeSeg ? " done" : "");
+          segWrap.appendChild(seg);
+        }
+
+        // Monthly Stats
+        const viewMonthName = t.months[viewMonth];
+        const prefix = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-`;
+        const monthEntries = Object.entries(state.entries)
+          .filter(([k]) => k.startsWith(prefix))
+          .sort(([a], [b]) => a.localeCompare(b));
+
+        const refueledCount = monthEntries.filter(([, v]) => v.refueled || (Number(v.amount) || 0) > 0).length;
+        const refillAmounts = monthEntries
+          .map(([, v]) => Number(v.amount) || 0)
+          .filter((a) => a > 0);
+        const totalSpend = refillAmounts.reduce((s, x) => s + x, 0);
+        const avgSpend = refillAmounts.length ? Math.round(totalSpend / refillAmounts.length) : 0;
+
+        document.getElementById("kpiBudgetLabel").textContent = t.budgetLabel(viewMonthName);
+        document.getElementById("kpiBudgetVal").textContent = fmtNum(totalSpend);
+        document.getElementById("kpiBudgetSub").textContent = t.refillsCount(refueledCount);
+
+        document.getElementById("kpiAvgLabel").textContent = t.avgLabel;
+        document.getElementById("kpiAvgVal").textContent = fmtNum(avgSpend);
+        document.getElementById("kpiAvgSub").textContent = t.totalPrefix(state.currency);
+
+        // Calendar Header & Weekdays
+        document.getElementById("calMonthTitle").textContent = `${viewMonthName} ${fmtPlainNum(viewYear)}`;
+        const wkRow = document.getElementById("weekdaysRow");
+        wkRow.innerHTML = t.weekdays.map((w) => `<div class="weekday-pill">${w}</div>`).join("");
+
+        // Calendar Days (Saturday = 0 .. Friday = 6)
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const startOffset = (firstDay.getDay() + 1) % 7;
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const todayKey = isoDate(today);
+
+        const grid = document.getElementById("daysGrid");
+        grid.innerHTML = "";
+
+        for (let i = 0; i < startOffset; i++) {
+          const empty = document.createElement("div");
+          empty.className = "day-empty";
+          grid.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateObj = new Date(viewYear, viewMonth, d);
+          const key = isoDate(dateObj);
+          const info = getCycleInfo(dateObj);
+          const entry = state.entries[key];
+
+          const isRefueled = !!(entry && (entry.refueled || (Number(entry.amount) || 0) > 0));
+          const hasNote = !!(entry && entry.note && entry.note.trim());
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `day-cell ${info.colorClass}${key === todayKey ? " today" : ""}${isRefueled ? " refueled" : ""}`;
+          btn.textContent = fmtPlainNum(d);
+          btn.setAttribute("aria-label", `${d} ${viewMonthName} ${viewYear}`);
+
+          if (isRefueled) {
+            const fuelChip = document.createElement("span");
+            fuelChip.className = "fuel-chip-badge";
+            fuelChip.textContent = "⛽";
+            btn.appendChild(fuelChip);
+          }
+          if (hasNote) {
+            const badges = document.createElement("span");
+            badges.className = "day-badges";
+            const b = document.createElement("span");
+            b.className = "badge-dot note";
+            badges.appendChild(b);
+            btn.appendChild(badges);
+          }
+
+          btn.addEventListener("click", () => openDayModal(key, dateObj));
+          grid.appendChild(btn);
+        }
+
+        // Legend & Button
+        document.getElementById("legCycle").textContent = t.legCycle;
+        document.getElementById("legFuel").textContent = t.legFuel;
+        document.getElementById("legNote").textContent = t.legNote;
+        document.getElementById("legHint").textContent = t.legHint;
+        document.getElementById("returnTodayText").textContent = t.returnToday;
+
+        // Log Section
+        document.getElementById("logSectionTitle").textContent = t.logTitle;
+        document.getElementById("logMonthPill").textContent = t.logPill(viewMonthName, state.currency);
+
+        const logContainer = document.getElementById("logContainer");
+        if (monthEntries.length === 0) {
+          logContainer.innerHTML = `<div class="log-empty">${t.emptyLog}</div>`;
+        } else {
+          const list = document.createElement("div");
+          list.className = "log-list";
+          monthEntries.forEach(([key, entry]) => {
+            const [y, m, d] = key.split("-").map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const item = document.createElement("div");
+            item.className = "log-item";
+
+            const main = document.createElement("div");
+            main.className = "log-item-main";
+            const dEl = document.createElement("div");
+            dEl.className = "log-item-date";
+            dEl.textContent = `${t.weekdaysFull[dateObj.getDay()]} ${fmtPlainNum(d)} ${t.months[m - 1]}`;
+            if (entry.refueled || (Number(entry.amount) || 0) > 0) {
+              const tag = document.createElement("span");
+              tag.className = "log-refuel-tag";
+              tag.textContent = `⛽ ${t.refuelBadge}`;
+              dEl.appendChild(tag);
+            }
+            main.appendChild(dEl);
+
+            if (entry.note && entry.note.trim()) {
+              const nEl = document.createElement("div");
+              nEl.className = "log-item-note";
+              nEl.textContent = entry.note.trim();
+              main.appendChild(nEl);
+            }
+
+            item.appendChild(main);
+
+            if (Number(entry.amount) > 0) {
+              const amt = document.createElement("div");
+              amt.className = "log-item-amount";
+              amt.textContent = `${fmtNum(entry.amount)} ${state.currency}`;
+              item.appendChild(amt);
+            }
+
+            item.addEventListener("click", () => openDayModal(key, dateObj));
+            list.appendChild(item);
+          });
+          logContainer.innerHTML = "";
+          logContainer.appendChild(list);
+        }
+
+        // Modal labels
+        document.getElementById("lblRefueled").textContent = t.lblRefueled;
+        document.getElementById("pinWidgetBtn").textContent = t.pinBtn;
+        document.getElementById("lblAmount").textContent = `${t.lblAmount} (${state.currency})`;
+        document.getElementById("lblNote").textContent = t.lblNote;
+        document.getElementById("entryNote").placeholder = t.notePlaceholder;
+        document.getElementById("saveEntryBtn").textContent = t.save;
+        document.getElementById("deleteEntryBtn").textContent = t.del;
+        document.getElementById("settingsModalTitle").textContent = t.settingsTitle;
+        document.getElementById("lblCycleName").textContent = t.lblCycleName;
+        document.getElementById("lblCycleLen").textContent = t.lblCycleLen;
+        document.getElementById("lblCurrency").textContent = t.lblCurrency;
+        document.getElementById("lblStartDate").textContent = t.lblStartDate;
+        document.getElementById("saveSettingsBtn").textContent = t.saveSettings;
+        document.getElementById("resetDataBtn").textContent = t.resetData;
+        document.getElementById("creditLine").textContent = state.lang === "en"
+          ? "Designed & developed by: Sarosht"
+          : state.lang === "ku"
+          ? "دیزاین و پرۆگرامکراوە لەلایەن: سروشت"
+          : "تم تصميم وبرمجة بواسطة: سروشت";
+
+        // Compute activation date of current card cycle + renewal date
+        const activationDate = new Date(today);
+        activationDate.setDate(activationDate.getDate() - todayInfo.cycleIndex);
+        const actDateStr = `${fmtPlainNum(activationDate.getDate())} ${t.months[activationDate.getMonth()]}`;
+        const daysLeftNum = fmtPlainNum(todayInfo.daysLeft);
+        const miniUnitText = (n, sep) => state.lang === "en"
+          ? `${n === 1 ? "day valid" : "days valid"}${sep}for the card`
+          : state.lang === "ku"
+          ? `ڕۆژی کارا${sep}بۆ کارتەکە`
+          : `${n === 1 ? "يوم نافذ" : n === 2 ? "يومان نافذان" : "أيام نافذة"}${sep}للبطاقة`;
+        const daysLeftUnit = miniUnitText(todayInfo.daysLeft, "\n");
+        const actLabel = state.lang === "en"
+          ? `Activated: ${actDateStr}`
+          : state.lang === "ku"
+          ? `چالاککردن: ${actDateStr}`
+          : `تفعيل: ${actDateStr}`;
+        const renewLabel = state.lang === "en"
+          ? `Renews: ${nextDateStr}`
+          : state.lang === "ku"
+          ? `نوێکردنەوە: ${nextDateStr}`
+          : `تجديد: ${nextDateStr}`;
+
+        const mkAct = (str) => state.lang === "en" ? `Activated: ${str}` : state.lang === "ku" ? `چالاککردن: ${str}` : `تفعيل: ${str}`;
+        const mkRenew = (str) => state.lang === "en" ? `Renews: ${str}` : state.lang === "ku" ? `نوێکردنەوە: ${str}` : `تجديد: ${str}`;
+        const pad2 = (n) => String(n).padStart(2, "0");
+        const forecast = [];
+        for (let i = 0; i < 60; i++) {
+          const d = new Date(today);
+          d.setDate(d.getDate() + i);
+          const info = getCycleInfo(d);
+          const act = new Date(d);
+          act.setDate(act.getDate() - info.cycleIndex);
+          const nxt = new Date(d);
+          nxt.setDate(nxt.getDate() + info.daysLeft);
+          forecast.push({
+            d: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`,
+            num: fmtPlainNum(info.daysLeft),
+            unit: miniUnitText(info.daysLeft, "\n"),
+            act: mkAct(`${fmtPlainNum(act.getDate())} ${t.months[act.getMonth()]}`),
+            renew: mkRenew(`${fmtPlainNum(nxt.getDate())} ${t.months[nxt.getMonth()]}`)
+          });
+        }
+
+        // Sync home-screen widget preview (2x2) and native Android bridge
+        const wpDateText = `${weekdayName} ${fmtPlainNum(today.getDate())} ${monthNameToday}`;
+        const wpCycleText = t.cycleFmt(state.cycleName || "دور العمل الأول", todayInfo.dayInCycle, state.cycleLength);
+        const wpSpendText = `${t.budgetLabel(viewMonthName)}: ${fmtNum(totalSpend)} ${state.currency}`;
+        const wpDayText = fmtPlainNum(todayInfo.dayInCycle);
+        const wp2NumEl = document.getElementById("wp2Num");
+        if (wp2NumEl) {
+          wp2NumEl.textContent = daysLeftNum;
+          document.getElementById("wp2Unit").textContent = daysLeftUnit;
+          document.getElementById("wp2Activate").textContent = actLabel;
+          document.getElementById("wp2Renew").textContent = renewLabel;
+        }
+        try {
+          if (window.SaroshtBridge && window.SaroshtBridge.syncWidget) {
+            window.SaroshtBridge.syncWidget(JSON.stringify({
+              appTitle: "تقويم البطاقة البنزين",
+              dateText: wpDateText,
+              cycleText: wpCycleText,
+              countdownText: t.countdownFmt(todayInfo.daysLeft, nextDateStr),
+              spendText: wpSpendText,
+              refillsText: t.refillsCount(refueledCount),
+              dayNumber: wpDayText,
+              daysLeftNum: daysLeftNum,
+              daysLeftUnit: daysLeftUnit,
+              activationText: actLabel,
+              renewalText: renewLabel,
+              forecast: forecast,
+              startDate: state.startDate,
+              cycleLength: Number(state.cycleLength) || 5,
+              cycleName: state.cycleName || "دور العمل الأول",
+              lang: state.lang
+            }));
+          }
+        } catch (e) {}
+      }
+
+      function openDayModal(key, dateObj) {
+        const t = I18N[state.lang] || I18N.ar;
+        selectedDateKey = key;
+        const entry = state.entries[key] || {};
+        document.getElementById("dayModalTitle").textContent =
+          `${t.dayModalTitle}: ${t.weekdaysFull[dateObj.getDay()]} ${fmtPlainNum(dateObj.getDate())} ${t.months[dateObj.getMonth()]}`;
+        selectedRefueled = !!(entry.refueled || (Number(entry.amount) || 0) > 0);
+        updateRefuelToggleUI();
+        document.getElementById("entryAmount").value = entry.amount > 0 ? entry.amount : "";
+        document.getElementById("entryNote").value = entry.note || "";
+        document.getElementById("deleteEntryBtn").style.display = state.entries[key] ? "block" : "none";
+        document.getElementById("dayModal").classList.add("open");
+      }
+
+      function closeDayModal() {
+        document.getElementById("dayModal").classList.remove("open");
+        selectedDateKey = null;
+      }
+
+      function openSettingsModal() {
+        document.getElementById("setCycleName").value = state.cycleName;
+        document.getElementById("setCycleLen").value = state.cycleLength;
+        document.getElementById("setCurrency").value = state.currency;
+        document.getElementById("setStartDate").value = state.startDate;
+        document.getElementById("settingsModal").classList.add("open");
+      }
+
+      function closeSettingsModal() {
+        document.getElementById("settingsModal").classList.remove("open");
+      }
+
+      // Called by the Android back button: closes any open sheet and reports whether it did
+      window.__saroshtBack = function () {
+        const sm = document.getElementById("settingsModal");
+        if (sm && sm.classList.contains("open")) { closeSettingsModal(); return true; }
+        const dm = document.getElementById("dayModal");
+        if (dm && dm.classList.contains("open")) { closeDayModal(); return true; }
+        const dd = document.getElementById("langDropdown");
+        if (dd && dd.classList.contains("open")) { dd.classList.remove("open"); return true; }
+        return false;
+      };
+
+      // Wire events
+      const langBtn = document.getElementById("langBtn");
+      const langDropdown = document.getElementById("langDropdown");
+      langBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = langDropdown.classList.toggle("open");
+        langBtn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", () => {
+        langDropdown.classList.remove("open");
+        langBtn.setAttribute("aria-expanded", "false");
+      });
+      document.querySelectorAll(".lang-option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.dataset.lang;
+          saveState();
+          langDropdown.classList.remove("open");
+          render();
+        });
+      });
+
+      document.getElementById("prevMonthBtn").addEventListener("click", () => {
+        viewMonth--;
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+        render();
+      });
+      document.getElementById("nextMonthBtn").addEventListener("click", () => {
+        viewMonth++;
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        render();
+      });
+      document.getElementById("returnTodayBtn").addEventListener("click", () => {
+        viewYear = today.getFullYear();
+        viewMonth = today.getMonth();
+        render();
+      });
+
+      document.getElementById("closeDayModal").addEventListener("click", closeDayModal);
+      document.getElementById("dayModal").addEventListener("click", (e) => {
+        if (e.target.id === "dayModal") closeDayModal();
+      });
+      document.querySelectorAll(".chip-btn").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.getElementById("entryAmount").value = chip.dataset.amt;
+        });
+      });
+      function updateRefuelToggleUI() {
+        const tg = document.getElementById("refuelToggle");
+        const ck = document.getElementById("refuelCheck");
+        if (!tg || !ck) return;
+        tg.classList.toggle("active", selectedRefueled);
+        tg.setAttribute("aria-checked", String(selectedRefueled));
+        ck.textContent = selectedRefueled ? "✓" : "";
+      }
+      document.getElementById("refuelToggle").addEventListener("click", () => {
+        selectedRefueled = !selectedRefueled;
+        updateRefuelToggleUI();
+      });
+      document.getElementById("entryAmount").addEventListener("input", (e) => {
+        if ((Number(e.target.value) || 0) > 0 && !selectedRefueled) {
+          selectedRefueled = true;
+          updateRefuelToggleUI();
+        }
+      });
+      document.getElementById("pinMiniWidgetBtn").addEventListener("click", () => {
+        if (typeof window.SaroshtBridge === "undefined") {
+          showToast(I18N[state.lang].pinHint + " [الجسر غير موجود]");
+          return;
+        }
+        try {
+          window.SaroshtBridge.pinMiniWidget();
+        } catch (e) {
+          showToast("خطأ: " + (e && e.message ? e.message : e));
+        }
+      });
+      document.getElementById("pinWidgetBtn").addEventListener("click", () => {
+        if (typeof window.SaroshtBridge === "undefined") {
+          showToast(I18N[state.lang].pinHint + " [الجسر غير موجود]");
+          return;
+        }
+        try {
+          window.SaroshtBridge.pinWidget();
+        } catch (e) {
+          showToast("خطأ: " + (e && e.message ? e.message : e));
+        }
+      });
+
+      document.getElementById("saveEntryBtn").addEventListener("click", () => {
+        if (!selectedDateKey) return;
+        const amount = Math.max(0, Number(document.getElementById("entryAmount").value) || 0);
+        const note = document.getElementById("entryNote").value.trim();
+        const refueled = selectedRefueled || amount > 0;
+        if (!refueled && amount === 0 && !note) {
+          delete state.entries[selectedDateKey];
+        } else {
+          state.entries[selectedDateKey] = { amount, note, refueled };
+        }
+        saveState();
+        closeDayModal();
+        render();
+        showToast(I18N[state.lang].savedToast);
+      });
+      document.getElementById("deleteEntryBtn").addEventListener("click", () => {
+        if (!selectedDateKey) return;
+        delete state.entries[selectedDateKey];
+        saveState();
+        closeDayModal();
+        render();
+        showToast(I18N[state.lang].deletedToast);
+      });
+
+      document.getElementById("settingsBtn").addEventListener("click", openSettingsModal);
+      document.getElementById("closeSettingsModal").addEventListener("click", closeSettingsModal);
+      document.getElementById("settingsModal").addEventListener("click", (e) => {
+        if (e.target.id === "settingsModal") closeSettingsModal();
+      });
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        state.cycleName = document.getElementById("setCycleName").value.trim() || "دور العمل الأول";
+        state.cycleLength = Math.max(1, Math.min(30, Number(document.getElementById("setCycleLen").value) || 5));
+        state.currency = document.getElementById("setCurrency").value.trim() || "د.ع";
+        state.startDate = document.getElementById("setStartDate").value || defaultStartDate();
+        saveState();
+        closeSettingsModal();
+        render();
+        showToast(I18N[state.lang].savedToast);
+      });
+      document.getElementById("resetDataBtn").addEventListener("click", () => {
+        state.entries = {};
+        saveState();
+        closeSettingsModal();
+        render();
+        showToast(I18N[state.lang].resetToast);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+R_DEF: Internal format may change without notice
+local
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+drawable widget_badge_bg
+drawable widget_bg
+drawable widget_mini_bg
+drawable widget_mini_preview
+drawable widget_pill_bg
+drawable widget_preview
+id webView
+id widget_cycle
+id widget_date
+id widget_day_label
+id widget_day_num
+id widget_mini_activation
+id widget_mini_days_left
+id widget_mini_days_unit
+id widget_mini_renewal
+id widget_mini_root
+id widget_mini_title
+id widget_root
+id widget_spend
+id widget_title
+layout activity_main
+layout widget_sarosht
+layout widget_sarosht_mini
+mipmap ic_launcher
+string app_name
+string widget_desc
+string widget_mini_desc
+string widget_mini_label
+string widget_wide_label
+style Theme.SaroshtCalendar
+xml sarosht_mini_widget_info
+xml sarosht_widget_info

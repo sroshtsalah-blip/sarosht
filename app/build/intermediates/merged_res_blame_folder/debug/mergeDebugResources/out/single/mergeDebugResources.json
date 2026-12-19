@@ -1,0 +1,58 @@
+[
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/layout_widget_sarosht_mini.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/layout/widget_sarosht_mini.xml"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/xml_sarosht_widget_info.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/xml/sarosht_widget_info.xml"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/drawable_widget_bg.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/drawable/widget_bg.xml"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/drawable_widget_mini_preview.png.flat",
+        "source": "com.sarosht.calendar.app-main-25:/drawable/widget_mini_preview.png"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/xml_sarosht_mini_widget_info.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/xml/sarosht_mini_widget_info.xml"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/drawable_widget_pill_bg.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/drawable/widget_pill_bg.xml"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/drawable_widget_badge_bg.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/drawable/widget_badge_bg.xml"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/drawable-nodpi_ic_launcher_foreground.png.flat",
+        "source": "com.sarosht.calendar.app-main-25:/drawable-nodpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/layout_widget_sarosht.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/layout/widget_sarosht.xml"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/drawable_widget_mini_bg.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/drawable/widget_mini_bg.xml"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/drawable_widget_preview.png.flat",
+        "source": "com.sarosht.calendar.app-main-25:/drawable/widget_preview.png"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/layout_activity_main.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.sarosht.calendar.app-debug-23:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.sarosht.calendar.app-main-25:/mipmap-anydpi-v26/ic_launcher.xml"
+    }
+]

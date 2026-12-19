@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">تقويم البطاقة البنزين</string>
+    <string name="widget_desc">تعرض تاريخ اليوم، رقم يوم دورة العمل، ومصروف التفويل الشهري.</string>
+    <string name="widget_mini_desc">أداة مصغرة 2×2 تعرض عدد الأيام النافذة للبطاقة وتاريخ تفعيلها وتجديدها.</string>
+    <string name="widget_mini_label">تقويم البطاقة البنزين - أيام نافذة للبطاقة (2×2)</string>
+    <string name="widget_wide_label">تقويم البطاقة البنزين - شاشة كاملة (4×2)</string>
+    <style name="Theme.SaroshtCalendar" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">#050a24</item>
+        <item name="android:statusBarColor">#050a24</item>
+        <item name="android:navigationBarColor">#04081e</item>
+    </style>
+</resources>

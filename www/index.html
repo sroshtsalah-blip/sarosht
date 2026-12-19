@@ -822,6 +822,14 @@
       cursor: pointer;
     }
     .chip-btn:active { background: rgba(0, 210, 255, 0.38); }
+    .credit-line {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #9be8ff;
+      opacity: 0.85;
+    }
     .modal-actions {
       display: flex;
       gap: 8px;
@@ -1286,6 +1294,7 @@
         <button id="saveSettingsBtn" class="btn-primary" type="button">حفظ الإعدادات</button>
         <button id="resetDataBtn" class="btn-secondary" type="button">تصفير السجلات</button>
       </div>
+      <div id="creditLine" class="credit-line">تم تصميم وبرمجة بواسطة: سروشت</div>
     </div>
   </div>
 
@@ -1730,6 +1739,11 @@
         document.getElementById("lblStartDate").textContent = t.lblStartDate;
         document.getElementById("saveSettingsBtn").textContent = t.saveSettings;
         document.getElementById("resetDataBtn").textContent = t.resetData;
+        document.getElementById("creditLine").textContent = state.lang === "en"
+          ? "Designed & developed by: Sarosht"
+          : state.lang === "ku"
+          ? "دیزاین و پرۆگرامکراوە لەلایەن: سروشت"
+          : "تم تصميم وبرمجة بواسطة: سروشت";
 
         // Compute activation date of current card cycle + renewal date
         const activationDate = new Date(today);
@@ -1840,6 +1854,17 @@
       function closeSettingsModal() {
         document.getElementById("settingsModal").classList.remove("open");
       }
+
+      // Called by the Android back button: closes any open sheet and reports whether it did
+      window.__saroshtBack = function () {
+        const sm = document.getElementById("settingsModal");
+        if (sm && sm.classList.contains("open")) { closeSettingsModal(); return true; }
+        const dm = document.getElementById("dayModal");
+        if (dm && dm.classList.contains("open")) { closeDayModal(); return true; }
+        const dd = document.getElementById("langDropdown");
+        if (dd && dd.classList.contains("open")) { dd.classList.remove("open"); return true; }
+        return false;
+      };
 
       // Wire events
       const langBtn = document.getElementById("langBtn");

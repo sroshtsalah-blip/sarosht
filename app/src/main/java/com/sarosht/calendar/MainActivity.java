@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -18,6 +19,7 @@ import org.json.JSONObject;
 
 public class MainActivity extends AppCompatActivity {
     private WebView webView;
+    private long lastBackTime = 0;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -44,11 +46,22 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (webView.canGoBack()) {
-                    webView.goBack();
-                } else {
-                    finish();
-                }
+                // 1) if a sheet (settings / day entry) is open, close it
+                // 2) otherwise require two back presses to exit
+                webView.evaluateJavascript(
+                        "(function(){return window.__saroshtBack ? window.__saroshtBack() : false;})()",
+                        value -> {
+                            if ("true".equals(value)) return;
+                            long now = SystemClock.elapsedRealtime();
+                            if (now - lastBackTime < 2000) {
+                                finish();
+                            } else {
+                                lastBackTime = now;
+                                Toast.makeText(MainActivity.this,
+                                        "اضغط رجوع مرة ثانية للخروج",
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        });
             }
         });
     }
